@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kill My Startup | Brutal Startup Reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: #141414;
+            --accent-color: #ff3e3e; 
+            --accent-glow: rgba(255, 62, 62, 0.5);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-color: #262626;
+            --nav-height: 70px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+        /* Navigation - Fixed for all devices */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo { font-weight: 900; letter-spacing: -1px; text-transform: uppercase; font-size: 1rem; cursor: pointer; white-space: nowrap; }
+
+        .nav-links { display: flex; gap: 1rem; list-style: none; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover { color: var(--accent-color); }
+
+        /* Sections */
+        section { padding: 80px 0; border-bottom: 1px solid var(--border-color); }
+
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 { font-size: clamp(1.8rem, 6vw, 4rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; text-transform: uppercase; }
+        h2 { font-size: 2rem; margin-bottom: 3rem; text-align: center; text-transform: uppercase; }
+
+        /* Ring Light Animation */
+        @keyframes ring-glow {
+            0% { box-shadow: 0 0 5px var(--accent-glow); border-color: #333; }
+            50% { box-shadow: 0 0 20px var(--accent-glow); border-color: var(--accent-color); }
+            100% { box-shadow: 0 0 5px var(--accent-glow); border-color: #333; }
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 14px 28px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        /* Pricing - Force Grid Consistency */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Forced 3 columns for Desktop look */
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .price-card {
+            background: var(--surface-color);
+            padding: 2rem 1rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .price-card.popular {
+            border-color: var(--accent-color);
+            animation: ring-glow 3s infinite ease-in-out;
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent-color);
+            color: white;
+            padding: 4px 8px;
+            font-size: 0.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .price-val { font-size: 1.8rem; font-weight: 900; margin: 1rem 0; }
+        .price-list { list-style: none; margin-bottom: 1.5rem; flex-grow: 1; color: var(--text-secondary); font-size: 0.75rem; text-align: left; }
+        .price-list li { margin-bottom: 8px; border-bottom: 1px solid #222; padding-bottom: 4px; }
+
+        /* About Section */
+        #about { text-align: center; }
+        .about-text { color: var(--text-secondary); font-size: 1rem; max-width: 800px; margin: 0 auto 1.5rem; }
+        .verdict-quote { font-weight: 700; font-style: italic; font-size: 1.2rem; color: var(--accent-color); }
+
+        /* Submission View */
+        #submission-view { display: none; padding-top: 100px; text-align: center; }
+        .warning-box {
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 15px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+        iframe { width: 100%; max-width: 640px; height: 900px; border: none; background: #fff; }
+
+        /* Footer */
+        footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--border-color); }
+        .operator { opacity: 0.3; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; }
+
+        /* Media adjustments to keep the Desktop look on smaller screens */
+        @media (max-width: 900px) {
+            .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+            .price-val { font-size: 1.4rem; }
+            .price-card { padding: 1.5rem 0.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .pricing-grid { 
+                grid-template-columns: 1fr; /* On very small phones, stacking is safer to prevent text overlap, but we maintain all styles */
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            .price-card.popular { transform: scale(1); margin: 20px 0; }
+            .nav-links { gap: 0.5rem; }
+            .nav-links a { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo" onclick="showView('main')">Kill My Startup</div>
+            <ul class="nav-links">
+                <li><a onclick="showView('main', 'home')">Home</a></li>
+                <li><a onclick="showView('main', 'pricing')">Pricing</a></li>
+                <li><a onclick="showView('main', 'about')">About</a></li>
+                <li><a onclick="showView('main', 'faq')">FAQ</a></li>
+                <li><a onclick="showView('submission')">Submission</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN PAGE VIEW -->
+    <div id="main-view">
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Before the market kills your startup — let me do it first.</h1>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem; font-size: 1rem;">
+                    Brutal teardowns of your idea and business model. Get your verdict in 2-3 days.
+                </p>
+                <a onclick="showView('main', 'pricing')" class="btn">Choose Your Review</a>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <div class="container">
+                <h2>Select Your Verdict</h2>
+                <div class="pricing-grid">
+                    <!-- Lite -->
+                    <div class="price-card">
+                        <h3>Lite</h3>
+                        <div class="price-val">$299</div>
+                        <ul class="price-list">
+                            <li>High-level teardown</li>
+                            <li>Top failure risks</li>
+                            <li>2-3 Day Delivery</li>
+                        </ul>
+                        <a href="https://dodo.pe/killmystartup1" class="btn" style="background: #333;">Buy</a>
+                    </div>
+
+                    <!-- Core (Most Popular) -->
+                    <div class="price-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3>Core</h3>
+                        <div class="price-val">$599</div>
+                        <ul class="price-list">
+                            <li>Market critique</li>
+                            <li>Competitive check</li>
+                            <li>Pivot suggestions</li>
+                            <li><strong>2-3 Day Delivery</strong></li>
+                        </ul>
+                        <a href="https://dodo.pe/killmystartup2" class="btn">Buy</a>
+                    </div>
+
+                    <!-- Brutal -->
+                    <div class="price-card">
+                        <h3>Brutal</h3>
+                        <div class="price-val">$999</div>
+                        <ul class="price-list">
+                            <li>Strategic teardown</li>
+                            <li>GTM & Pricing</li>
+                            <li>30-day action plan</li>
+                            <li>2-3 Day Delivery</li>
+                        </ul>
+                        <a href="https://dodo.pe/killmystartup3" class="btn" style="background: #333;">Buy</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About The Service</h2>
+                <p class="about-text">I have seen hundreds of startups burn through capital because nobody had the guts to tell them their idea was flawed. "Kill My Startup" is the filter the industry lacks. No fluff. No encouragement. Just the truth.</p>
+                <p class="verdict-quote">"If your startup deserves to die, I will say it."</p>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container" style="max-width: 700px; text-align: left;">
+                <h2 style="text-align: center;">F.A.Q.</h2>
+                <div style="margin-bottom: 1.5rem;">
+                    <p style="color: var(--accent-color); font-weight: bold;">When do I get my report?</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Your verdict is delivered to your inbox within 2 to 3 days maximum after submission.</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <p style="color: var(--accent-color); font-weight: bold;">What is a Payment ID?</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">After payment, you will receive a unique code. You must enter this in the Submission form to verify your purchase.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SUBMISSION VIEW -->
+    <div id="submission-view">
+        <div class="container">
+            <h1>Submit Your Startup</h1>
+            <div class="warning-box">Valid Payment ID required.</div>
+            <div>
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfHS_37qtZDfi_OZmWHeKGNKffayZLMe4v9nlwmAaZpVH8UAg/viewform?embedded=true">Loading…</iframe>
+            </div>
+            <p style="margin: 30px 0;"><a onclick="showView('main', 'home')" style="color: var(--text-secondary); cursor: pointer; text-decoration: underline; font-size: 0.8rem;">← Back to Home</a></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div style="font-weight: 900; font-size: 0.8rem;">KILL MY STARTUP</div>
+            <div class="operator">This project is operated by Hourus Eye 👁️</div>
+        </div>
+    </footer>
+
+    <script>
+        function showView(view, sectionId = null) {
+            const main = document.getElementById('main-view');
+            const sub = document.getElementById('submission-view');
+            
+            if(view === 'submission') {
+                main.style.display = 'none';
+                sub.style.display = 'block';
+                window.scrollTo(0,0);
+            } else {
+                main.style.display = 'block';
+                sub.style.display = 'none';
+                if(sectionId) {
+                    const target = document.getElementById(sectionId);
+                    if(target) target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
